@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "آزمایش یک قهرمان",
+            "dark_carnival": "در حال بازی کردن  Midway of Madness",
             "holdout": "در حال بازی کردن ماه تاریک",
             "winter2022": "درحال بازی کردن دایرتایک",
             "WORKSHOP": "در حال بازی کردن  {{MAPNAME}}"

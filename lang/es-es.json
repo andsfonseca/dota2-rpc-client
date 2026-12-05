@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "Probando un héroe",
+            "dark_carnival": "Jugando Circo de la Locura",
             "holdout": "Jugando Luna Oscura",
             "winter2022": "Jugando Diretide",
             "WORKSHOP": "Jugando {{MAPNAME}}"

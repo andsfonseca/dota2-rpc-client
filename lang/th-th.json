@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "ทดลองฮีโร่",
+            "dark_carnival": "กำลังเล่น Midway of Madness",
             "holdout": "กำลังเล่น Dark Moon",
             "winter2022": "กำลังเล่น Diretide",
             "WORKSHOP": "กำลังเล่น {{MAPNAME}}"
