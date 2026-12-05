@@ -130,7 +130,10 @@ std::string DotaService::getHeroName(Json::Value data)
             (name == "npc_dota_hero_invoker" && itemId == 13042) ||
             (name == "npc_dota_hero_bristleback" && itemId == 36214) ||
             (name == "npc_dota_hero_morphling" && itemId == 36193) ||
-            (name == "npc_dota_hero_oracle" && itemId == 31357))
+            (name == "npc_dota_hero_oracle" && itemId == 31357) ||
+            (name == "npc_dota_hero_sven" && itemId == 36258) ||
+            (name == "npc_dota_hero_pugna" && itemId == 33977) ||
+            (name == "npc_dota_hero_lich" && itemId == 36192))
             return name + "_2";
         if ((name == "npc_dota_hero_phantom_assassin" && itemId == 22723) ||
            (name == "npc_dota_hero_crystal_maiden" && itemId == 13078) ||
@@ -139,6 +142,20 @@ std::string DotaService::getHeroName(Json::Value data)
             return name + "_3";
         if (name == "npc_dota_hero_pudge" && itemId == 13786)
             return name + "_4";
+        if (name == "npc_dota_hero_life_stealer" && itemId == 31136)
+        {
+            std::string style = "style" + std::to_string(i);
+
+            if (!data["wearables"][style].isNull())
+            {
+                int numberStyle = data["wearables"][style].asInt() + 2;
+                return name + "_" + std::to_string(numberStyle);
+            }
+
+            return name + "_2";
+        }
+        if (name == "npc_dota_hero_tidehunter" && itemId == 31356)
+            return name + "_5";
 
         // Arcanas and Prestige Items
         if ((name == "npc_dota_hero_axe" && itemId == 12964) ||
