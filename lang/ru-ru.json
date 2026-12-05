@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "Проба героя",
+            "dark_carnival": "Играет в Midway of Madness",
             "holdout": "Играет в Новолуние",
             "winter2022": "Играет в Восстание Тьмы",
             "WORKSHOP": "Играет в {{MAPNAME}}"

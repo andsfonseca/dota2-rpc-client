@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "Testing a hero",
+            "dark_carnival": "Playing Midway of Madness",
             "holdout": "Playing Dark Moon",
             "winter2022": "Playing Diretide",
             "WORKSHOP": "Playing {{MAPNAME}}"

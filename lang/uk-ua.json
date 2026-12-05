@@ -249,6 +249,7 @@
         },
         "CUSTOM_MAP": {
             "hero_demo": "Демо-герой",
+            "dark_carnival": "Грає у «Midway of Madness»",
             "holdout": "Грає у «Dark Moon»",
             "winter2022": "Грає у «Diretide»",
             "WORKSHOP": "Грає у «{{MAPNAME}}»"
