@@ -39,6 +39,21 @@ export class IndexComponent implements AfterViewInit {
    * A flag indicating whether a scroll snap animation is running.
    */
   private isSnapping = false;
+
+  /**
+   * Workaround timer that releases the snapping lock when `scrollend` never fires.
+   */
+  private snapTimeout?: number;
+
+  /**
+   * Observer for layout changes
+   */
+  private resizeObserver?: ResizeObserver;
+
+  /**
+   * Workaround for the wheel listener when the component is destroyed.
+   */
+  private removeWheelListener?: () => void;
   /**
    * The currently active download tab.
    */
@@ -116,6 +131,14 @@ export class IndexComponent implements AfterViewInit {
    */
   @HostListener("window:scrollend")
   onScrollEnd(): void {
+    this.releaseSnap();
+  }
+
+  /**
+   * Releases the snapping lock and cancels its fallback timer.
+   */
+  private releaseSnap(): void {
+    window.clearTimeout(this.snapTimeout);
     this.isSnapping = false;
   }
 
@@ -123,7 +146,6 @@ export class IndexComponent implements AfterViewInit {
    * Event listener for the wheel event.
    * @param event The wheel event.
    */
-  @HostListener("window:wheel", ["$event"])
   onWheel(event: WheelEvent): void {
     if (!this.isDesktopScrollLayout() || event.deltaY === 0) {
       return;
@@ -173,6 +195,8 @@ export class IndexComponent implements AfterViewInit {
     }
 
     this.isSnapping = true;
+    window.clearTimeout(this.snapTimeout);
+    this.snapTimeout = window.setTimeout(() => this.releaseSnap(), 1200);
     window.scrollTo({ top, behavior: "smooth" });
   }
 
@@ -210,5 +234,50 @@ export class IndexComponent implements AfterViewInit {
     this.setActiveTab(this.detectOS());
     this.lastScrollTop = window.scrollY;
     this.updateIntroClass();
+
+    this.removeWheelListener = this.renderer.listen(
+      "window",
+      "wheel",
+      (event: WheelEvent) => this.onWheel(event),
+      { passive: false },
+    );
+
+    const wrapper = this.nextElement.nativeElement.parentElement;
+    if (wrapper) {
+      this.resizeObserver = new ResizeObserver(() => this.keepScrollInBounds());
+      this.resizeObserver.observe(wrapper);
+    }
+  }
+
+  /**
+   * Executed on destroy component
+   */
+  ngOnDestroy(): void {
+    this.resizeObserver?.disconnect();
+    window.clearTimeout(this.snapTimeout);
+    this.removeWheelListener?.();
+  }
+
+  /**
+   * Keeps the viewport inside the document after dynamic content changes its height.
+   */
+  private keepScrollInBounds(): void {
+    const scrollTop = window.scrollY;
+    if (this.isSnapping) {
+      this.releaseSnap();
+      window.scrollTo({ top: scrollTop, behavior: "auto" });
+    }
+
+    const maxScrollTop = Math.max(
+      0,
+      (document.scrollingElement ?? document.documentElement).scrollHeight - window.innerHeight,
+    );
+    const boundedScrollTop = Math.min(Math.max(scrollTop, 0), maxScrollTop);
+
+    if (scrollTop !== boundedScrollTop) {
+      this.releaseSnap();
+      this.lastScrollTop = boundedScrollTop;
+      window.scrollTo({ top: boundedScrollTop, behavior: "auto" });
+  }
   }
 }
