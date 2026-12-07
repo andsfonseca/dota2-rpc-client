@@ -3,7 +3,8 @@
     <h1>DotA 2 RPC</h1>
     <p>An open source project to display the status of your matches on discord</p>
     <ul class="actions">
-      <li><a style="cursor: pointer" (click)="scrollToElement('next')" class="arrow scrolly"><span class="label">Next</span></a>
+      <li><a style="cursor: pointer" (click)="scrollToElement('next')" class="arrow scrolly"><span
+            class="label">Next</span></a>
       </li>
     </ul>
   </header>
@@ -18,8 +19,8 @@
         </div>
       </div>
       <div class="buttonsAvailable">
-        <a (click)="onClickDownloadButton(); scrollToElement('install')"
-          class="button icon"><i class="fa-solid fa-download"></i> Download</a>
+        <a (click)="scrollToElement('preview')" class="button icon"><i class="fa-solid fa-gamepad"></i> Preview</a>
+        <a (click)="scrollToElement('install')" class="button icon"><i class="fa-solid fa-download"></i> Download</a>
         <a href="https://github.com/andsfonseca/dota2-rpc-client" class="button icon"><i
             class="fa-brands fa-github"></i> View Source</a>
       </div>
@@ -41,6 +42,123 @@
 
     <section class="hide-1152">
       <div class="content content-spacer-half"></div>
+    </section>
+
+    <section #preview>
+      <header>
+        <h5>
+          <ul class="feature-icons feature-icons-full">
+            <li class="icon fa-gamepad">Preview your Rich Presence</li>
+          </ul>
+        </h5>
+      </header>
+      <div class="content feature-content">
+        <p>Change the activity details and see how they will look on Discord.</p>
+        @if (previewActivity; as activity) {
+        <div class="preview-editor">
+          <div class="preview-display">
+            <rich-presence-preview [activity]="activity"></rich-presence-preview>
+          </div>
+
+          <form class="preview-form" (submit)="$event.preventDefault()">
+            <label class="preview-label" for="activity-type">Activity type</label>
+            <div class="preview-select">
+              <select id="activity-type" name="activityType" [ngModel]="form.activityType"
+                (ngModelChange)="setActivityType($event)">
+                <option value="playing">Playing</option>
+                <option value="watching">Watching a match</option>
+                <option value="coaching">Coaching</option>
+              </select>
+            </div>
+
+            @if (form.activityType === 'playing') {
+            <div class="preview-form-row hero-row">
+              <div>
+                <label class="preview-label" for="hero">Hero</label>
+                <div class="preview-select">
+                  <select id="hero" name="hero" [(ngModel)]="form.heroName">
+                    @for (hero of heroes; track getHeroAssetName(hero)) {
+                    <option [value]="getHeroAssetName(hero)">
+                      {{ hero.npcName }} @if (hero.index === 0) {(Normal)} @else {(Variant {{ hero.index + 1 }})}
+                    </option>
+                    }
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label class="preview-label" for="level">Hero level</label>
+                <input id="level" type="number" name="level" min="1" max="30" [(ngModel)]="form.level" />
+              </div>
+            </div>
+
+            <fieldset>
+              <legend>Items and effects</legend>
+              <div class="preview-items">
+                @for (item of items; track item.itemName) {
+                <div class="preview-checkbox">
+                  <input [id]="'item-' + item.itemName" type="checkbox" [checked]="isItemSelected(item.itemName)"
+                    (change)="setItemSelected(item.itemName, $any($event.target).checked)" />
+                  <label [for]="'item-' + item.itemName">{{ itemLabels[item.itemName] }}</label>
+                </div>
+                }
+              </div>
+            </fieldset>
+
+            <label class="preview-label" for="map-name">Map name</label>
+            <div class="preview-select">
+              <select id="map-name" name="mapName" [(ngModel)]="form.mapName">
+                <option value="normal">Normal map</option>
+                @for (map of customMaps; track map.name) {
+                <option [value]="map.name">{{ map.label }}</option>
+                }
+              </select>
+            </div>
+
+            <div class="preview-input-grid">
+              <label>Kills <input type="number" name="kills" min="0" [(ngModel)]="form.kills" /></label>
+              <label>Deaths <input type="number" name="deaths" min="0" [(ngModel)]="form.deaths" /></label>
+              <label>Assists <input type="number" name="assists" min="0" [(ngModel)]="form.assists" /></label>
+              <label>Gold <input type="number" name="gold" min="0" [(ngModel)]="form.gold" /></label>
+              <label>Last hits <input type="number" name="lastHits" min="0" [(ngModel)]="form.lastHits" /></label>
+              <label>Denies <input type="number" name="denies" min="0" [(ngModel)]="form.denies" /></label>
+            </div>
+            } @else {
+            <p class="preview-match-info">
+              Match ID: <strong>{{ previewMatchId }}</strong>
+            </p>
+            <p class="preview-help">
+              The preview uses the same spectator artwork and match ID tooltip as the native client.
+            </p>
+            }
+
+            <label class="preview-label" for="game-state">Game state</label>
+            <div class="preview-select">
+              <select id="game-state" name="gameState" [(ngModel)]="form.gameState">
+                @for (gameState of gameStateOptions; track gameState) {
+                <option [value]="gameState">{{ gameStates[gameState] }}</option>
+                }
+              </select>
+            </div>
+
+            <label class="preview-label" for="language">
+              Language @if (isLanguageLoading) {(Loading...)}
+            </label>
+            <div class="preview-select">
+              <select id="language" name="language" [ngModel]="selectedLanguage" [disabled]="isLanguageLoading"
+                (ngModelChange)="setLanguage($event)">
+                @for (language of languages; track language) {
+                <option [value]="language">{{ language }}</option>
+                }
+              </select>
+            </div>
+          </form>
+        </div>
+        } @else if (previewError) {
+        <p>{{ previewError }}</p>
+        } @else {
+        <p>Loading preview data...</p>
+        }
+      </div>
     </section>
 
     <section>
@@ -174,7 +292,8 @@
 
     <!-- Windows -->
     <!-- Step 1 -->
-    <section *ngIf="activeTab === 'windows'">
+    @if (activeTab === 'windows') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -188,7 +307,9 @@
           class="button primary icon"><i class="fa-solid fa-download"></i> Download</a>
       </div>
     </section>
-    <section *ngIf="activeTab === 'linux'">
+    }
+    @if (activeTab === 'linux') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -205,9 +326,11 @@
         </code-with-clipboard>
       </div>
     </section>
+    }
 
     <!-- Step 2 -->
-    <section *ngIf="activeTab === 'windows'">
+    @if (activeTab === 'windows') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -220,7 +343,9 @@
         <img class="img-feature" src="assets/img/ExtractExample.png">
       </div>
     </section>
-    <section *ngIf="activeTab === 'linux'">
+    }
+    @if (activeTab === 'linux') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -234,11 +359,13 @@
         <code-with-clipboard [text]="'unzip dota2-rpc-client-linux.zip'"></code-with-clipboard>
       </div>
 
-    
+
     </section>
+    }
 
     <!-- Step 3 -->
-    <section *ngIf="activeTab === 'windows'">
+    @if (activeTab === 'windows') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -251,7 +378,9 @@
         <img class="img-feature" src="assets/img/InstallExample.png">
       </div>
     </section>
-    <section *ngIf="activeTab === 'linux'">
+    }
+    @if (activeTab === 'linux') {
+    <section>
       <header>
         <h5>
           <ul class="feature-icons feature-icons-full step">
@@ -263,11 +392,11 @@
         <p style="margin-bottom: 0;">
           Run the commands below to install the service:
         </p>
-        <code-with-clipboard
-          [text]="'cd dota2-rpc-client-linux\nchmod +x install-service.sh\n./install-service.sh'">
+        <code-with-clipboard [text]="'cd dota2-rpc-client-linux\nchmod +x install-service.sh\n./install-service.sh'">
         </code-with-clipboard>
       </div>
     </section>
+    }
   </div>
 </section>
 

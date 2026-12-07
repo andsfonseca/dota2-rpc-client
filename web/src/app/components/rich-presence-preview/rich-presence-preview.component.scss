@@ -1,0 +1,233 @@
+:host {
+  display: block;
+  width: 100%;
+}
+
+.card {
+  --space-4: 4px;
+  --space-6: 6px;
+  --space-8: 8px;
+  --space-24: 24px;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-round: 2147483647px;
+  --background-surface-highest: #2c2d32;
+  --icon-muted: #96979e;
+  --font-primary: "Plus Jakarta Sans", sans-serif;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-8);
+  width: min(100%, 315px);
+  margin: 0 auto;
+  padding: var(--space-8);
+  color: #dbdee1;
+  background: var(--background-surface-highest);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-primary);
+  text-align: left;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+}
+
+.head {
+  color: #fbfbfb;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+}
+
+.body,
+.content {
+  display: flex;
+  gap: var(--space-8);
+}
+
+.body {
+  flex-direction: column;
+}
+
+.content {
+  flex-direction: row;
+  align-items: flex-start;
+}
+
+.assets {
+  position: relative;
+  flex-shrink: 0;
+  width: 60px;
+  height: 60px;
+}
+
+.tooltip-target {
+  position: relative;
+  outline: 0;
+}
+
+.tooltip-target::after {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% + var(--space-8));
+  left: 50%;
+  width: max-content;
+  max-width: 190px;
+  padding: var(--space-6) var(--space-8);
+  color: #f2f3f5;
+  background: #111214;
+  border-radius: var(--radius-xs);
+  content: attr(data-tooltip);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(-50%, 4px);
+  transition: opacity 120ms ease, transform 120ms ease;
+}
+
+.tooltip-target:hover::after,
+.tooltip-target:focus-visible::after {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+.tooltip-target:focus-visible {
+  box-shadow: 0 0 0 2px #5865f2;
+}
+
+.large-target {
+  display: block;
+  width: 60px;
+  height: 60px;
+}
+
+.large-image {
+  display: block;
+  width: 60px;
+  height: 60px;
+  border-radius: var(--radius-sm);
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.large-image.masked {
+  --mask-x: calc(100% - var(--space-24) / 2 + var(--space-4));
+  -webkit-mask: radial-gradient(circle calc(var(--space-24) / 2 + 2px) at var(--mask-x) calc(100% - var(--space-24) / 2 + var(--space-4)),
+      transparent 100%,
+      #000 0);
+  mask: radial-gradient(circle calc(var(--space-24) / 2 + 2px) at var(--mask-x) calc(100% - var(--space-24) / 2 + var(--space-4)),
+      transparent 100%,
+      #000 0);
+}
+
+.placeholder {
+  display: grid;
+  place-items: center;
+  background: #3f4048;
+  font-size: 28px;
+}
+
+.small-target {
+  position: absolute;
+  right: calc(var(--space-4) * -1);
+  bottom: calc(var(--space-4) * -1);
+  width: var(--space-24);
+  height: var(--space-24);
+  border-radius: var(--radius-round);
+}
+
+.small-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: var(--radius-round);
+  object-fit: cover;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.details {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  align-self: center;
+  gap: var(--space-4);
+  overflow: hidden;
+}
+
+.text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.name,
+.detail,
+.state {
+  min-width: 0;
+  margin: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.name {
+  color: #f2f3f5;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: normal;
+  line-height: 18px;
+  text-transform: none;
+}
+
+.detail,
+.state {
+  color: #dbdee1;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 var(--space-8);
+}
+
+.badge {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+  flex-shrink: 0;
+  overflow: hidden;
+  gap: var(--space-4);
+  color: var(--icon-muted);
+}
+
+.timestamp {
+  color: #5eb479;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+  line-height: 16px;
+}
+
+.badge-icon {
+  flex: 0 0 12px;
+}
+
+@media screen and (max-width: 380px) {
+  .card {
+    width: 100%;
+  }
+}

@@ -6,7 +6,10 @@
 
 Allows you to observe the status of your DotA 2 (Defense of the Ancients 2) match within the Discord, through the Rich Presence service.
 
-You can access the project website by [clicking here](https://andsfonseca.github.io/dota2-rpc-client/).
+## Live preview
+
+The project website includes an interactive live preview where you can customize the activity details and see how your DotA 2 Rich Presence will look in Discord. Try it on the [project website](https://andsfonseca.github.io/dota2-rpc-client/).
+
 ## What is?
 
 This is a service that allows you to show your Discord friends information about the matches you play and watch within DotA 2.

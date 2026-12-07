@@ -101,6 +101,115 @@
     margin-bottom: 1.5rem;
 }
 
+.preview-editor {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    width: 100%;
+    margin: 1rem 0;
+}
+
+.preview-display {
+    width: 315px;
+    max-width: 100%;
+}
+
+.preview-form {
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    gap: .65rem;
+    width: min(100%, 900px);
+    padding: 1rem;
+    color: #222;
+    border-radius: .325rem;
+    text-align: left;
+}
+
+.preview-label,
+.preview-input-grid label {
+    margin-bottom: 0;
+    color: #222;
+    font-size: .8rem;
+    font-weight: 600;
+}
+
+.preview-form select,
+.preview-form input[type="number"] {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 2.25rem;
+    margin-top: .25rem;
+    padding: .35rem .5rem;
+    color: #222;
+    background: #fff;
+    border: 1px solid #bbb;
+    border-radius: .25rem;
+}
+
+.preview-select {
+    position: relative;
+}
+
+.preview-select::after {
+    position: absolute;
+    top: 50%;
+    right: .9rem;
+    width: .5rem;
+    height: .5rem;
+    border-right: 2px solid #555;
+    border-bottom: 2px solid #555;
+    content: "";
+    pointer-events: none;
+    transform: translateY(-65%) rotate(45deg);
+}
+
+.preview-select select {
+    padding-right: 2.5rem;
+    background-image: none;
+}
+
+.hero-row {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: minmax(0, 3fr) minmax(140px, 1fr);
+}
+
+.preview-form fieldset {
+    margin: .25rem 0;
+    padding: .5rem .75rem .75rem;
+    border: 1px solid #bbb;
+    border-radius: .25rem;
+}
+
+.preview-items,
+.preview-input-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.preview-checkbox input[type="checkbox"]:checked + label::before {
+    background-color: #ff6046;
+    border-color: #ff6046;
+}
+
+.preview-checkbox input[type="checkbox"]:focus + label::before {
+    border-color: #ff6046;
+    box-shadow: 0 0 0 1px #ff6046;
+}
+
+.preview-input-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.preview-match-info,
+.preview-help {
+    margin: .5rem 0 0;
+    color: #333;
+    font-size: .8rem;
+}
+
 .mb-1{
     margin-bottom: 15px;
 }
@@ -132,6 +241,14 @@
 
 @media screen and (max-width: 736px) {
 
+    .preview-editor {
+        gap: 1.25rem;
+    }
+
+    .preview-input-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
     .banner > .screenshot{
         width: 100%;
     }
@@ -157,7 +274,9 @@
 
 @media screen and (max-width: 480px) {
 
-
+    .hero-row {
+        grid-template-columns: 1fr;
+    }
 }
 
 .tabs {

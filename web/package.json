@@ -1,6 +1,6 @@
 {
   "name": "dota2-rpc-client",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "scripts": {
     "ng": "ng",
     "start": "ng serve",
@@ -9,15 +9,17 @@
     "build:prod": "ng build --configuration production --base-href https://andsfonseca.github.io/dota2-rpc-client/"
   },
   "private": true,
+  "overrides": {
+    "fast-uri": "3.1.9",
+    "terser": "5.51.4"
+  },
   "dependencies": {
-    "@angular/animations": "^21.2.5",
-    "@angular/common": "^21.2.5",
-    "@angular/compiler": "^21.2.5",
-    "@angular/core": "^21.2.5",
-    "@angular/forms": "^21.2.5",
-    "@angular/platform-browser": "^21.2.5",
-    "@angular/platform-browser-dynamic": "^21.2.5",
-    "@angular/router": "^21.2.5",
+    "@angular/common": "^22.3.2",
+    "@angular/compiler": "^22.3.2",
+    "@angular/core": "^22.3.2",
+    "@angular/forms": "^22.3.2",
+    "@angular/platform-browser": "^22.3.2",
+    "@angular/router": "^22.3.2",
     "@fortawesome/fontawesome-free": "^7.2.0",
     "highlight.js": "^11.11.1",
     "jquery": "^4.0.0",
@@ -27,10 +29,10 @@
     "zone.js": "~0.15.1"
   },
   "devDependencies": {
-    "@angular-devkit/build-angular": "^21.2.3",
-    "@angular/cli": "^21.2.3",
-    "@angular/compiler-cli": "^21.2.5",
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.2",
     "@types/node": "^25.5.0",
-    "typescript": "^5.9.3"
+    "typescript": "^6.0.3"
   }
 }
