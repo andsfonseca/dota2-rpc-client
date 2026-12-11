@@ -62,7 +62,7 @@ interface PreviewLanguageData {
   imports: [CodeWithClipboardComponent, FormsModule, RichPresencePreviewComponent],
 })
 export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
-  constructor(private readonly renderer: Renderer2) {}
+  constructor(private readonly renderer: Renderer2) { }
 
   /**
    * Reference to the intro section of the page.
@@ -159,10 +159,8 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
     "PRE_GAME",
     "GAME",
   ];
-
   /** Localized game-state labels used by the selector and preview. */
   gameStates: Record<string, string> = {};
-
   /** Neutral assets used by spectator activities. */
   private neutrals: DotaNeutral[] = [];
   /** Localized player activity messages. */
@@ -196,7 +194,7 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
     aghanims_scepter_2: "Aghanim's Scepter + Shard",
   };
 
-  /** Item priority used by DotaService.cpp for display and selection. */
+  /** Item priority */
   readonly itemOrder = [
     "smoke_of_deceit",
     "aegis_of_the_immortal",
@@ -208,7 +206,7 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
   /** Error shown when live preview data cannot be loaded. */
   previewError?: string;
 
-  /** Loads Dota assets and activity messages used by the preview form. */
+  /** Executed on Init */
   async ngOnInit(): Promise<void> {
     try {
       const [languages, items, neutrals, assets] = await Promise.all([
@@ -350,13 +348,13 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
     const state = customMap
       ? customMap.label
       : this.replaceTokens(this.playingInfo.kda, {
-          "{{KILL}}": this.form.kills,
-          "{{DEATH}}": this.form.deaths,
-          "{{ASSIST}}": this.form.assists,
-        });
+        "{{KILL}}": this.form.kills,
+        "{{DEATH}}": this.form.deaths,
+        "{{ASSIST}}": this.form.assists,
+      });
 
     return {
-      name: "Dota 2 RPC",
+      name: "Dota 2",
       type: "Playing",
       details,
       state,
@@ -372,20 +370,25 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
         }),
         ...(selectedItem
           ? {
-              small_image: selectedItem.assetUrl,
-              small_text: this.getItemText(selectedItem.itemName),
-            }
+            small_image: selectedItem.assetUrl,
+            small_text: this.getItemText(selectedItem.itemName),
+          }
           : {}),
       },
     };
   }
 
-  /** Checks whether an item is selected in the playing form. @param itemName The item asset name. */
+  /** Checks whether an item is selected in the playing form. 
+   * @param itemName The item asset name. 
+   */
   isItemSelected(itemName: string): boolean {
     return this.selectedItems.includes(itemName);
   }
 
-  /** Updates an item checkbox selection. @param itemName The item asset name. @param checked Whether the checkbox is selected. */
+  /** Updates an item checkbox selection. 
+   * @param itemName The item asset name. 
+   * @param checked Whether the checkbox is selected. 
+   * */
   setItemSelected(itemName: string, checked: boolean): void {
     if (checked && !this.selectedItems.includes(itemName)) {
       this.selectedItems = [...this.selectedItems, itemName];
@@ -463,11 +466,11 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
       large_image: imageUrl,
       ...(inMatch
         ? {
-            small_image: neutral.assetUrl,
-            small_text: this.replaceTokens(this.matchInfo?.infoId ?? "Match Id: {{ID}}", {
-              "{{ID}}": this.previewMatchId,
-            }),
-          }
+          small_image: neutral.assetUrl,
+          small_text: this.replaceTokens(this.matchInfo?.infoId ?? "Match Id: {{ID}}", {
+            "{{ID}}": this.previewMatchId,
+          }),
+        }
         : {}),
     };
 
@@ -478,10 +481,10 @@ export class IndexComponent implements AfterViewInit, OnDestroy, OnInit {
       state,
       ...(inMatch
         ? {
-            timestamps: this.form.gameState === "PRE_GAME"
-              ? { end: this.previewPreGameEnd }
-              : { start: this.previewStartedAt },
-          }
+          timestamps: this.form.gameState === "PRE_GAME"
+            ? { end: this.previewPreGameEnd }
+            : { start: this.previewStartedAt },
+        }
         : {}),
       assets,
     };
